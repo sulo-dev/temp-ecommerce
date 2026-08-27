@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cat-1",
+    "name": "Pakaian",
+    "slug": "pakaian",
+    "image": "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=800&q=80"
+  },
+  {
+    "id": "cat-2",
+    "name": "Sepatu",
+    "slug": "sepatu",
+    "image": "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&q=80"
+  },
+  {
+    "id": "cat-3",
+    "name": "Tas",
+    "slug": "tas",
+    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80"
+  },
+  {
+    "id": "cat-4",
+    "name": "Aksesoris",
+    "slug": "aksesoris",
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80"
+  },
+  {
+    "id": "cat-5",
+    "name": "Topi",
+    "slug": "topi",
+    "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=800&q=80"
+  },
+  {
+    "id": "cat-6",
+    "name": "Jaket & Outer",
+    "slug": "jaket-outer",
+    "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&q=80"
+  }
+]

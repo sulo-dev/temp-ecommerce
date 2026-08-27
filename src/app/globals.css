@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  /* Konfigurasi Palet Warna sesuai PRD */
+  --color-navy: #011D58;
+  --color-deep-orange: #FA4D09;
+  --color-vibrant-orange: #FC7A0B;
+  --color-bright-amber: #FF9F03;
+  
+  /* Konfigurasi Font Default mengambil dari variabel next/font */
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Base styling tambahan jika diperlukan */
+@layer base {
+  body {
+    @apply bg-gray-50 text-navy min-h-screen flex flex-col;
+  }
+}

@@ -1,0 +1,707 @@
+[
+  {
+    "id": "prod-1",
+    "name": "Oversized Cotton T-Shirt Black",
+    "slug": "oversized-cotton-tshirt-black",
+    "categorySlug": "pakaian",
+    "price": 149000,
+    "discountPrice": 119000,
+    "rating": 4.8,
+    "reviewCount": 124,
+    "stock": 25,
+    "isFeatured": true,
+    "isBestSeller": true,
+    "description": "Kaos oversized berbahan 100% Heavyweight Cotton 24s. Nyaman, tidak panas, dan memiliki potongan street-style modern.",
+    "images": [
+      "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["S", "M", "L", "XL"],
+      "colors": [
+        { "name": "Hitam", "hex": "#111827" },
+        { "name": "Putih", "hex": "#F9FAFB" }
+      ]
+    }
+  },
+  {
+    "id": "prod-2",
+    "name": "Basic Linen Short Sleeve Shirt",
+    "slug": "basic-linen-short-sleeve-shirt",
+    "categorySlug": "pakaian",
+    "price": 199000,
+    "discountPrice": 169000,
+    "rating": 4.7,
+    "reviewCount": 88,
+    "stock": 30,
+    "isFeatured": false,
+    "isBestSeller": true,
+    "description": "Kemeja lengan pendek berbahan katun linen super adem, sangat cocok untuk iklim tropis atau gaya santai kasual.",
+    "images": [
+      "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["M", "L", "XL"],
+      "colors": [
+        { "name": "Sage Green", "hex": "#84A98C" },
+        { "name": "Beige", "hex": "#E5D9C5" }
+      ]
+    }
+  },
+  {
+    "id": "prod-3",
+    "name": "Chino Slim Fit Trousers Olive",
+    "slug": "chino-slim-fit-trousers-olive",
+    "categorySlug": "pakaian",
+    "price": 249000,
+    "discountPrice": null,
+    "rating": 4.6,
+    "reviewCount": 62,
+    "stock": 20,
+    "isFeatured": false,
+    "isBestSeller": false,
+    "description": "Celana chino potongan slim fit berbahan katun twill stretch lentur. Tampilan rapi untuk kerja maupun hangout.",
+    "images": [
+      "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["28", "30", "32", "34"],
+      "colors": [
+        { "name": "Olive", "hex": "#556B2F" },
+        { "name": "Khaki", "hex": "#C3B091" }
+      ]
+    }
+  },
+  {
+    "id": "prod-4",
+    "name": "Classic White Sneakers Runner",
+    "slug": "classic-white-sneakers-runner",
+    "categorySlug": "sepatu",
+    "price": 389000,
+    "discountPrice": 329000,
+    "rating": 4.9,
+    "reviewCount": 210,
+    "stock": 18,
+    "isFeatured": true,
+    "isBestSeller": true,
+    "description": "Sneakers putih klasik berbahan faux leather tahan air dengan insole empuk memory foam.",
+    "images": [
+      "https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["39", "40", "41", "42", "43"],
+      "colors": [
+        { "name": "Full White", "hex": "#FFFFFF" }
+      ]
+    }
+  },
+  {
+    "id": "prod-5",
+    "name": "Retro Suede Leather Loafers",
+    "slug": "retro-suede-leather-loafers",
+    "categorySlug": "sepatu",
+    "price": 429000,
+    "discountPrice": 379000,
+    "rating": 4.8,
+    "reviewCount": 75,
+    "stock": 14,
+    "isFeatured": false,
+    "isBestSeller": false,
+    "description": "Sepatu loafers slip-on bahan suede sintetis halus dengan out-sole karet anti slip.",
+    "images": [
+      "https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["40", "41", "42", "43"],
+      "colors": [
+        { "name": "Brown Suede", "hex": "#8B4513" },
+        { "name": "Black", "hex": "#111827" }
+      ]
+    }
+  },
+  {
+    "id": "prod-6",
+    "name": "Canvas Tote Bag Aesthetic",
+    "slug": "canvas-tote-bag-aesthetic",
+    "categorySlug": "tas",
+    "price": 89000,
+    "discountPrice": null,
+    "rating": 4.7,
+    "reviewCount": 86,
+    "stock": 40,
+    "isFeatured": true,
+    "isBestSeller": false,
+    "description": "Tote bag kanvas tebal dengan kompartemen laptop hingga 15 inci dan kancing magnetik aman.",
+    "images": [
+      "https://images.unsplash.com/photo-1544816155-12df9643f363?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["All Size"],
+      "colors": [
+        { "name": "Off White", "hex": "#F3F4F6" }
+      ]
+    }
+  },
+  {
+    "id": "prod-7",
+    "name": "Waterproof Travel Backpack 25L",
+    "slug": "waterproof-travel-backpack-25l",
+    "categorySlug": "tas",
+    "price": 319000,
+    "discountPrice": 279000,
+    "rating": 4.8,
+    "reviewCount": 112,
+    "stock": 22,
+    "isFeatured": false,
+    "isBestSeller": true,
+    "description": "Ransel waterproof 25L dilengkapi slot laptop 15.6 inci, USB charging port, dan kantong anti-maling.",
+    "images": [
+      "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["25L"],
+      "colors": [
+        { "name": "Navy Blue", "hex": "#011D58" },
+        { "name": "Hitam", "hex": "#111827" }
+      ]
+    }
+  },
+  {
+    "id": "prod-8",
+    "name": "Minimalist Leather Wallet",
+    "slug": "minimalist-leather-wallet",
+    "categorySlug": "aksesoris",
+    "price": 129000,
+    "discountPrice": null,
+    "rating": 4.8,
+    "reviewCount": 94,
+    "stock": 30,
+    "isFeatured": false,
+    "isBestSeller": false,
+    "description": "Dompet bifold ramping berbahan kulit sintetis dengan perlindungan slot kartu RFID.",
+    "images": [
+      "https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["Standard"],
+      "colors": [
+        { "name": "Cokelat Tua", "hex": "#78350F" }
+      ]
+    }
+  },
+  {
+    "id": "prod-9",
+    "name": "Leather Strap Analog Watch",
+    "slug": "leather-strap-analog-watch",
+    "categorySlug": "aksesoris",
+    "price": 450000,
+    "discountPrice": 399000,
+    "rating": 4.7,
+    "reviewCount": 53,
+    "stock": 10,
+    "isFeatured": true,
+    "isBestSeller": false,
+    "description": "Jam tangan analog pria bezel stainless steel tahan karat dan strap kulit sintetis premium.",
+    "images": [
+      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["One Size"],
+      "colors": [
+        { "name": "Cokelat Gold", "hex": "#B45309" }
+      ]
+    }
+  },
+  {
+    "id": "prod-10",
+    "name": "Polarized Sunglasses Classic",
+    "slug": "polarized-sunglasses-classic",
+    "categorySlug": "aksesoris",
+    "price": 159000,
+    "discountPrice": 129000,
+    "rating": 4.9,
+    "reviewCount": 140,
+    "stock": 25,
+    "isFeatured": false,
+    "isBestSeller": true,
+    "description": "Kacamata hitam lensa polarized UV400 untuk perlindungan silau sinar matahari maksimal.",
+    "images": [
+      "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["Universal"],
+      "colors": [
+        { "name": "Black Frame", "hex": "#111827" }
+      ]
+    }
+  },
+  {
+    "id": "prod-11",
+    "name": "Streetwear Corduroy Bucket Hat",
+    "slug": "streetwear-corduroy-bucket-hat",
+    "categorySlug": "pakaian",
+    "price": 79000,
+    "discountPrice": 65000,
+    "rating": 4.5,
+    "reviewCount": 42,
+    "stock": 20,
+    "isFeatured": false,
+    "isBestSeller": false,
+    "description": "Topi bucket berbahan corduroy serat halus dengan gaya street-wear kasual.",
+    "images": [
+      "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["All Size"],
+      "colors": [
+        { "name": "Caramel", "hex": "#D97706" },
+        { "name": "Hitam", "hex": "#111827" }
+      ]
+    }
+  },
+  {
+    "id": "prod-12",
+    "name": "Retro Baseball Cap Embroided",
+    "slug": "retro-baseball-cap-embroided",
+    "categorySlug": "topi",
+    "price": 69000,
+    "discountPrice": null,
+    "rating": 4.6,
+    "reviewCount": 38,
+    "stock": 35,
+    "isFeatured": false,
+    "isBestSeller": false,
+    "description": "Topi bisbol katun twill dengan gesper pengatur logam belakang.",
+    "images": [
+      "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["Adjustable"],
+      "colors": [
+        { "name": "Maroon", "hex": "#991B1B" },
+        { "name": "Navy", "hex": "#011D58" }
+      ]
+    }
+  },
+  {
+    "id": "prod-13",
+    "name": "Casual Denim Jacket Vintage Wash",
+    "slug": "casual-denim-jacket-vintage-wash",
+    "categorySlug": "jaket-outer",
+    "price": 299000,
+    "discountPrice": 249000,
+    "rating": 4.6,
+    "reviewCount": 65,
+    "stock": 12,
+    "isFeatured": false,
+    "isBestSeller": true,
+    "description": "Jaket denim washing vintage aksen klasik dari bahan denim 13oz non-stretch.",
+    "images": [
+      "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["M", "L", "XL"],
+      "colors": [
+        { "name": "Vintage Blue", "hex": "#3B82F6" }
+      ]
+    }
+  },
+  {
+    "id": "prod-14",
+    "name": "Fleece Hoodie Minimalist Grey",
+    "slug": "fleece-hoodie-minimalist-grey",
+    "categorySlug": "jaket-outer",
+    "price": 229000,
+    "discountPrice": 189000,
+    "rating": 4.9,
+    "reviewCount": 178,
+    "stock": 15,
+    "isFeatured": true,
+    "isBestSeller": true,
+    "description": "Sweater hoodie Cotton Fleece tebal hangat dengan bagian dalam lembut.",
+    "images": [
+      "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["M", "L", "XL"],
+      "colors": [
+        { "name": "Abu Misty", "hex": "#9CA3AF" }
+      ]
+    }
+  },
+  {
+    "id": "prod-15",
+    "name": "Waterproof Windbreaker Jacket",
+    "slug": "waterproof-windbreaker-jacket",
+    "categorySlug": "jaket-outer",
+    "price": 279000,
+    "discountPrice": 229000,
+    "rating": 4.7,
+    "reviewCount": 51,
+    "stock": 19,
+    "isFeatured": false,
+    "isBestSeller": false,
+    "description": "Jaket windbreaker bahan polyester despo ringan, tahan angin dan cipratan air.",
+    "images": [
+      "https://images.unsplash.com/photo-1544441893-675973e31985?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["L", "XL"],
+      "colors": [
+        { "name": "Black Army", "hex": "#1F2937" }
+      ]
+    }
+  },
+  {
+    "id": "prod-16",
+    "name": "Techwear Tactical Cargo Pants",
+    "slug": "techwear-tactical-cargo-pants",
+    "categorySlug": "pakaian",
+    "price": 459000,
+    "discountPrice": 399000,
+    "rating": 4.9,
+    "reviewCount": 215,
+    "stock": 10,
+    "isFeatured": true,
+    "isBestSeller": true,
+    "description": "Celana kargo techwear anti-air dengan banyak kantong utilitas dan strap magnetik. Mengusung gaya streetwear cyber-ninja masa depan.",
+    "images": [
+      "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["M", "L", "XL"],
+      "colors": [
+        { "name": "Vantablack", "hex": "#000000" }
+      ]
+    }
+  },
+  {
+    "id": "prod-17",
+    "name": "Cyberpunk LED Visor Glasses",
+    "slug": "cyberpunk-led-visor-glasses",
+    "categorySlug": "aksesoris",
+    "price": 199000,
+    "discountPrice": null,
+    "rating": 4.8,
+    "reviewCount": 84,
+    "stock": 15,
+    "isFeatured": true,
+    "isBestSeller": false,
+    "description": "Kacamata visor dengan lampu LED RGB yang bisa diubah warnanya. Cocok untuk cosplay, pesta neon, atau foto bergaya cyberpunk.",
+    "images": [
+      "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["Universal"],
+      "colors": [
+        { "name": "Neon Cyan", "hex": "#00FFFF" },
+        { "name": "Magenta", "hex": "#FF00FF" }
+      ]
+    }
+  },
+  {
+    "id": "prod-18",
+    "name": "Holographic Crossbody Bag",
+    "slug": "holographic-crossbody-bag",
+    "categorySlug": "tas",
+    "price": 249000,
+    "discountPrice": 219000,
+    "rating": 4.7,
+    "reviewCount": 63,
+    "stock": 25,
+    "isFeatured": false,
+    "isBestSeller": true,
+    "description": "Tas selempang dengan material hologram polimer yang memantulkan warna pelangi saat terkena cahaya. Tahan air dan anti gores.",
+    "images": [
+      "https://images.unsplash.com/photo-1544816155-12df9643f363?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["One Size"],
+      "colors": [
+        { "name": "Prism Silver", "hex": "#C0C0C0" }
+      ]
+    }
+  },
+  {
+    "id": "prod-19",
+    "name": "Chunky Platform Sneakers Neo",
+    "slug": "chunky-platform-sneakers-neo",
+    "categorySlug": "sepatu",
+    "price": 599000,
+    "discountPrice": 499000,
+    "rating": 4.9,
+    "reviewCount": 142,
+    "stock": 12,
+    "isFeatured": true,
+    "isBestSeller": true,
+    "description": "Sneakers ber-sol tebal (chunky) dengan desain bodi aerodinamis ala pesawat luar angkasa. Sangat empuk dengan teknologi bantalan udara.",
+    "images": [
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["40", "41", "42", "43", "44"],
+      "colors": [
+        { "name": "Titanium White", "hex": "#F5F5F5" },
+        { "name": "Gunmetal", "hex": "#2A3439" }
+      ]
+    }
+  },
+  {
+    "id": "prod-20",
+    "name": "Metallic Puffer Jacket 3D",
+    "slug": "metallic-puffer-jacket-3d",
+    "categorySlug": "jaket-outer",
+    "price": 650000,
+    "discountPrice": 550000,
+    "rating": 4.8,
+    "reviewCount": 91,
+    "stock": 8,
+    "isFeatured": false,
+    "isBestSeller": false,
+    "description": "Jaket puffer bervolume tebal dengan finishing kain metalik mengkilap. Mampu menahan suhu ekstrim sambil memberikan siluet 3D yang mencolok.",
+    "images": [
+      "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["M", "L", "XL"],
+      "colors": [
+        { "name": "Chrome Silver", "hex": "#E8E8E8" },
+        { "name": "Liquid Black", "hex": "#0A0A0A" }
+      ]
+    }
+  },
+  {
+    "id": "prod-21",
+    "name": "Cyber-Luxe Health Smart Ring",
+    "slug": "cyber-luxe-health-smart-ring",
+    "categorySlug": "aksesoris",
+    "price": 1299000,
+    "discountPrice": 999000,
+    "rating": 4.9,
+    "reviewCount": 310,
+    "stock": 15,
+    "isFeatured": true,
+    "isBestSeller": true,
+    "description": "Cincin pintar berbahan titanium aeronautik dengan sensor pemantau detak jantung, pola tidur, dan suhu tubuh berbasis AI. Koneksi Bluetooth 5.3 ultra-hemat daya.",
+    "images": [
+      "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["Size 8", "Size 9", "Size 10"],
+      "colors": [
+        { "name": "Cyber Chrome", "hex": "#E5E7EB" },
+        { "name": "Matte Black", "hex": "#111827" }
+      ]
+    }
+  },
+  {
+    "id": "prod-22",
+    "name": "Holographic High-Top Sneakers",
+    "slug": "holographic-high-top-sneakers",
+    "categorySlug": "sepatu",
+    "price": 689000,
+    "discountPrice": 599000,
+    "rating": 4.8,
+    "reviewCount": 178,
+    "stock": 9,
+    "isFeatured": true,
+    "isBestSeller": false,
+    "description": "Sepatu high-top bermaterialkan kulit sintetis prismatik yang memancarkan spektrum warna neon saat disorot lampu. Sol transparan bersensor 3D.",
+    "images": [
+      "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["40", "41", "42", "43"],
+      "colors": [
+        { "name": "Neon Spectrum", "hex": "#8B5CF6" }
+      ]
+    }
+  },
+  {
+    "id": "prod-23",
+    "name": "Quantum Antiradiation Oversized Hoodie",
+    "slug": "quantum-antiradiation-oversized-hoodie",
+    "categorySlug": "jaket-outer",
+    "price": 389000,
+    "discountPrice": 329000,
+    "rating": 4.9,
+    "reviewCount": 145,
+    "stock": 18,
+    "isFeatured": false,
+    "isBestSeller": true,
+    "description": "Hoodie tebal dengan lapisan serat perak mikro yang membantu memblokir radiasi sinyal elektromagnetik. Potongan oversized 3D dengan saku rahasia RFID.",
+    "images": [
+      "https://images.unsplash.com/photo-1509967419530-da38b4704bc6?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["L", "XL", "XXL"],
+      "colors": [
+        { "name": "Phantom Grey", "hex": "#4B5563" },
+        { "name": "Deep Cyber Navy", "hex": "#0F172A" }
+      ]
+    }
+  },
+  {
+    "id": "prod-24",
+    "name": "Modular Cyber Utility Vest",
+    "slug": "modular-cyber-utility-vest",
+    "categorySlug": "pakaian",
+    "price": 349000,
+    "discountPrice": null,
+    "rating": 4.7,
+    "reviewCount": 82,
+    "stock": 14,
+    "isFeatured": false,
+    "isBestSeller": false,
+    "description": "Rompi taktis modular yang pouch-nya dapat dilepas-pasang sesuai kebutuhan. Menggunakan pengunci magnetik Fidlock yang cepat dan presisi.",
+    "images": [
+      "https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["M-L", "XL-XXL"],
+      "colors": [
+        { "name": "Stealth Black", "hex": "#000000" }
+      ]
+    }
+  },
+  {
+    "id": "prod-25",
+    "name": "Neon Cyberpunk LED Mechanical Cap",
+    "slug": "neon-cyberpunk-led-mechanical-cap",
+    "categorySlug": "topi",
+    "price": 149000,
+    "discountPrice": 119000,
+    "rating": 4.6,
+    "reviewCount": 97,
+    "stock": 22,
+    "isFeatured": false,
+    "isBestSeller": false,
+    "description": "Topi bisbol ber-patch akrilik menyala dengan strip fiber optik di pinggiran visor. Dilengkapi baterai tersembunyi yang bisa diisi ulang via USB-C.",
+    "images": [
+      "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["Free Size"],
+      "colors": [
+        { "name": "Cyber Yellow", "hex": "#EAB308" },
+        { "name": "Electric Purple", "hex": "#9333EA" }
+      ]
+    }
+  },
+  {
+    "id": "prod-26",
+    "name": "Cyber-Optic Smart Glasses",
+    "slug": "cyber-optic-smart-glasses",
+    "categorySlug": "aksesoris",
+    "price": 899000,
+    "discountPrice": 750000,
+    "rating": 4.9,
+    "reviewCount": 420,
+    "stock": 10,
+    "isFeatured": true,
+    "isBestSeller": true,
+    "description": "Kacamata pintar dengan layar AR (Augmented Reality) tersembunyi di lensa. Memiliki frame titanium ringan dan sensor sentuh di gagangnya.",
+    "images": [
+      "https://images.unsplash.com/photo-1577979749830-f1d742b96791?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["Universal"],
+      "colors": [
+        { "name": "Matte Black", "hex": "#111827" },
+        { "name": "Silver Chrome", "hex": "#E5E7EB" }
+      ]
+    }
+  },
+  {
+    "id": "prod-27",
+    "name": "Exo-Skeleton Motor Jacket",
+    "slug": "exo-skeleton-motor-jacket",
+    "categorySlug": "jaket-outer",
+    "price": 1250000,
+    "discountPrice": 999000,
+    "rating": 4.8,
+    "reviewCount": 115,
+    "stock": 5,
+    "isFeatured": true,
+    "isBestSeller": false,
+    "description": "Jaket motor dengan bantalan pelindung 3D berbahan kevlar. Desain terinspirasi dari baju pelindung cybernetic masa depan.",
+    "images": [
+      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["L", "XL", "XXL"],
+      "colors": [
+        { "name": "Carbon Black", "hex": "#1F2937" }
+      ]
+    }
+  },
+  {
+    "id": "prod-28",
+    "name": "Gravity-Defying Hover Sneakers",
+    "slug": "gravity-defying-hover-sneakers",
+    "categorySlug": "sepatu",
+    "price": 850000,
+    "discountPrice": null,
+    "rating": 4.7,
+    "reviewCount": 89,
+    "stock": 12,
+    "isFeatured": false,
+    "isBestSeller": true,
+    "description": "Sneakers dengan teknologi sol magnetik yang memberikan sensasi melayang saat berjalan. Dilengkapi lampu LED indikator tekanan pada tumit.",
+    "images": [
+      "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["41", "42", "43", "44"],
+      "colors": [
+        { "name": "Neon Cyan", "hex": "#06B6D4" }
+      ]
+    }
+  },
+  {
+    "id": "prod-29",
+    "name": "Quantum Storage Backpack",
+    "slug": "quantum-storage-backpack",
+    "categorySlug": "tas",
+    "price": 549000,
+    "discountPrice": 450000,
+    "rating": 4.8,
+    "reviewCount": 210,
+    "stock": 18,
+    "isFeatured": false,
+    "isBestSeller": true,
+    "description": "Tas punggung dengan material polimer reflektif. Memiliki kompartemen modular hampa udara untuk memaksimalkan ruang penyimpanan.",
+    "images": [
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["30L"],
+      "colors": [
+        { "name": "Holographic", "hex": "#A855F7" }
+      ]
+    }
+  },
+  {
+    "id": "prod-30",
+    "name": "Hologram Projection Watch",
+    "slug": "hologram-projection-watch",
+    "categorySlug": "aksesoris",
+    "price": 1750000,
+    "discountPrice": 1499000,
+    "rating": 4.9,
+    "reviewCount": 330,
+    "stock": 7,
+    "isFeatured": true,
+    "isBestSeller": true,
+    "description": "Jam tangan pintar futuristik tanpa layar fisik. Memproyeksikan antarmuka waktu dan notifikasi langsung ke punggung tangan Anda via laser mikro.",
+    "images": [
+      "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=800&q=80"
+    ],
+    "variants": {
+      "sizes": ["One Size"],
+      "colors": [
+        { "name": "Space Grey", "hex": "#374151" },
+        { "name": "Obsidian", "hex": "#030712" }
+      ]
+    }
+  }
+]

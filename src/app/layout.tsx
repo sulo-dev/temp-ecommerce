@@ -1,20 +1,12 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
-import { Toaster } from "sonner";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-// Impor komponen yang baru saja dibuat
-import Navbar from "@/components/layout/Navbar";
-import CartDrawer from "@/components/cart/CartDrawer";
-
-const plusJakartaSans = Plus_Jakarta_Sans({ 
-  subsets: ["latin"],
-  variable: "--font-plus-jakarta",
-});
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "E-Commerce Template | UMKM & Retail",
-  description: "Prototype toko online modern dan cepat",
+  title: "SULO.dev E-Commerce",
+  description: "Platform belanja modern",
 };
 
 export default function RootLayout({
@@ -24,21 +16,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id">
-      <body className={`${plusJakartaSans.className} bg-gray-50 text-navy min-h-screen flex flex-col`}>
-        
-        {/* Navigasi Global */}
-        <Navbar />
-        
-        {/* Konten Utama */}
-        <main className="flex-grow">
-          {children}
-        </main>
-
-        {/* Drawer Keranjang Global */}
-        <CartDrawer />
-
-        {/* Toaster Notification */}
-        <Toaster position="bottom-right" richColors />
+      <body className={inter.className}>
+        {/* HANYA RENDER CHILDREN, JANGAN ADA NAVBAR ATAU FOOTER DI SINI */}
+        {children}
       </body>
     </html>
   );

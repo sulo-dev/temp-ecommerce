@@ -6,6 +6,7 @@ import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { ShoppingBag, Search, Menu, X, ChevronRight } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
 import { useUIStore } from "@/store/useUIStore";
+import { useDebouncedCallback } from "use-debounce"; // Gunakan useDebouncedCallback
 
 function NavbarContent() {
   const router = useRouter();
@@ -25,6 +26,7 @@ function NavbarContent() {
     setIsMounted(true);
   }, []);
 
+  // Sync input jika user klik tombol back di browser
   useEffect(() => {
     const currentQuery = searchParams.get("search") || "";
     if (currentQuery !== searchQuery) {
@@ -40,11 +42,10 @@ function NavbarContent() {
     }
   }, [isMobileMenuOpen]);
 
-  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const query = e.target.value;
-    setSearchQuery(query);
-
+  // 1. Buat fungsi routing yang di-debounce (jeda 500ms)
+  const debouncedRouting = useDebouncedCallback((query: string) => {
     const params = new URLSearchParams(searchParams.toString());
+    
     if (query.trim()) {
       params.set("search", query.trim());
     } else {
@@ -54,20 +55,34 @@ function NavbarContent() {
     const targetUrl = `/products${params.toString() ? `?${params.toString()}` : ""}`;
 
     startTransition(() => {
-      if (pathname !== "/products") {
+      // HANYA pindah ke /products jika ada query pencarian ATAU sedang di halaman products
+      if (pathname !== "/products" && query.trim() !== "") {
         router.push(targetUrl);
-      } else {
+      } else if (pathname === "/products") {
         router.replace(targetUrl, { scroll: false });
       }
     });
+  }, 500);
+
+  // 2. onChange cukup update state UI dan panggil fungsi debounce
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const query = e.target.value;
+    setSearchQuery(query);
+    debouncedRouting(query); 
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsMobileMenuOpen(false);
+    
+    if (searchQuery.trim() && pathname !== "/products") {
+      router.push(`/products?search=${searchQuery.trim()}`);
+    }
   };
 
   const totalItems = cartItems.reduce((total, item) => total + item.quantity, 0);
+
+  // ... (Sisa kode return JSX ke bawah tidak ada yang perlu diubah)
 
   return (
     <>

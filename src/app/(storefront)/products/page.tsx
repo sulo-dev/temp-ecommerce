@@ -1,12 +1,14 @@
 "use client";
 
+import React, { Suspense } from "react"; // Tambahkan import Suspense
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Home, ChevronRight, Sparkles, SearchX, RotateCcw } from "lucide-react";
 import ProductCard from "@/components/ui/ProductCard";
 import productsData from "@/data/products.json";
 
-export default function ProductsPage() {
+// 1. Ubah nama fungsi asli Anda menjadi ProductsContent
+function ProductsContent() {
   const searchParams = useSearchParams();
   const categorySlug = searchParams.get("category");
   const searchQuery = searchParams.get("search")?.toLowerCase().trim() || "";
@@ -108,24 +110,21 @@ export default function ProductsPage() {
         {/* Product Grid */}
         {filteredProducts.length > 0 ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8">
-            {filteredProducts.map((product) => (
+            {filteredProducts.map((product, index) => (
               <div key={product.id} className="group perspective-1000">
                 <div className="transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:shadow-[0_20px_40px_rgba(1,29,88,0.08)] rounded-2xl md:rounded-3xl">
-                  <ProductCard product={product} />
-                </div>
+                  <ProductCard product={product} priority={index < 4  }/>
+                </div>  
               </div>
             ))}
           </div>
         ) : (
-          /* Empty State (3D Glassmorphism Panel) */
+          /* Empty State */
           <div className="relative overflow-hidden flex flex-col items-center justify-center text-center py-32 px-4 bg-white/50 backdrop-blur-2xl rounded-[3rem] border border-white shadow-[0_20px_60px_rgba(1,29,88,0.03)]">
-            
             <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"></div>
-            
             <div className="w-24 h-24 mb-6 bg-white rounded-full shadow-[0_10px_30px_rgba(1,29,88,0.08)] flex items-center justify-center text-vibrant-orange/50">
               <SearchX size={48} strokeWidth={1.5} />
             </div>
-            
             <h2 className="text-3xl font-black text-navy mb-4 tracking-tight">
               {searchQuery ? "Produk Tidak Ditemukan" : "Koleksi Kosong"}
             </h2>
@@ -134,7 +133,6 @@ export default function ProductsPage() {
                 ? `Maaf, kami tidak dapat menemukan produk yang cocok dengan kata kunci "${searchQuery}". Coba gunakan kata kunci lain.` 
                 : "Maaf, kami tidak dapat menemukan produk dalam kategori ini. Silakan kembali untuk melihat koleksi lainnya."}
             </p>
-            
             <Link 
               href="/products" 
               className="group relative inline-flex items-center justify-center bg-navy text-white px-8 py-3.5 rounded-full font-bold transition-all duration-300 hover:bg-vibrant-orange hover:shadow-[0_10px_30px_rgba(255,107,0,0.3)] overflow-hidden gap-2"
@@ -146,5 +144,20 @@ export default function ProductsPage() {
         )}
       </div>
     </div>
+  );
+}
+
+// 2. Buat komponen utama baru yang mengekspor Suspense
+export default function ProductsPage() {
+  return (
+    <Suspense 
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-slate-50">
+          <p className="text-navy font-bold animate-pulse text-xl">Memuat produk...</p>
+        </div>
+      }
+    >
+      <ProductsContent />
+    </Suspense>
   );
 }

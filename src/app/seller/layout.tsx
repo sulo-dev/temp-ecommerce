@@ -2,11 +2,12 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image"; // 1. Tambahkan import Image
 import { usePathname } from "next/navigation";
 import { 
   LayoutDashboard, Package, ShoppingBag, Settings, 
-  Store, LogOut, Bell, ChevronRight, Menu, X, ArrowLeft
-} from "lucide-react";
+  LogOut, Bell, ChevronRight, Menu, X, ArrowLeft
+} from "lucide-react"; // Ikon Store dihapus karena diganti logo
 
 export default function SellerLayout({
   children,
@@ -38,14 +39,25 @@ export default function SellerLayout({
       `}>
         {/* Sidebar Header / Logo (3D Effect) */}
         <div className="h-24 flex items-center px-8 border-b border-slate-200/50">
-          <Link href="/seller/dashboard" className="flex items-center gap-4 group">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-400 to-rose-500 flex items-center justify-center text-white shadow-[0_8px_16px_rgba(249,115,22,0.2)] group-hover:shadow-[0_12px_20px_rgba(249,115,22,0.3)] transition-all duration-300 transform group-hover:scale-105 border border-white">
-              <Store size={24} />
+          <Link href="/seller/dashboard" className="flex items-center gap-3 group">
+            
+            {/* Wadah Logo Lingkaran (Mirip Buyer Dashboard) */}
+            <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-white shadow-[0_4px_12px_rgba(0,0,0,0.05)] group-hover:shadow-[0_8px_16px_rgba(99,102,241,0.2)] transition-all duration-300 transform group-hover:scale-105 group-hover:border-indigo-400 shrink-0">
+              <Image 
+                src="/SuloDev.png" 
+                alt="Logo SULO.dev"
+                fill
+                sizes="44px"
+                className="object-cover" 
+              />
             </div>
+            
+            {/* Teks Brand */}
             <div>
-              <span className="font-black text-xl tracking-wide text-slate-800 block leading-none">SELLER</span>
-              <span className="text-xs text-indigo-600 font-bold tracking-[0.2em] uppercase">Hub V2.0</span>
+              <span className="font-black text-xl tracking-tight text-slate-800 block leading-none">SULO<span className="text-indigo-600">.dev</span></span>
+              <span className="text-[10px] text-slate-500 font-bold tracking-[0.2em] uppercase block mt-1">Seller Hub</span>
             </div>
+
           </Link>
         </div>
 

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useTransition, Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image"; // 1. Pastikan Image di-import
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { ShoppingBag, Search, Menu, X, ChevronRight } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
@@ -96,8 +97,21 @@ function NavbarContent() {
             >
               <Menu size={24} />
             </button>
-            <Link href="/" className="group text-2xl font-black tracking-tight text-navy flex items-center gap-1">
-              SULO<span className="text-transparent bg-clip-text bg-gradient-to-r from-vibrant-orange to-deep-orange group-hover:opacity-80 transition-opacity">.dev</span>
+            
+            <Link href="/" className="group flex items-center gap-2 md:gap-3">
+
+              <div className="relative w-10 h-10 md:w-12 md:h-12">
+                <Image 
+                  src="/SuloDev.png" 
+                  alt="Logo SULO.dev"
+                  fill
+                  sizes="48px"
+                  className="object-cover" 
+                />
+              </div>
+              <span className="text-xl md:text-2xl font-black tracking-tight text-navy">
+                SULO<span className="text-transparent bg-clip-text bg-gradient-to-r from-vibrant-orange to-deep-orange group-hover:opacity-80 transition-opacity">.dev</span>
+              </span>
             </Link>
           </div>
 

@@ -2,183 +2,311 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { PackageX, Package, ChevronRight, Truck, CheckCircle2, Clock, Search, Filter, Store, CalendarClock } from "lucide-react";
+import { 
+  PackageX, 
+  Package, 
+  ChevronRight, 
+  Truck, 
+  CheckCircle2, 
+  Clock, 
+  Search, 
+  Filter, 
+  Store, 
+  CalendarClock,
+  RotateCcw,
+  ArrowUpRight,
+  X
+} from "lucide-react";
+
+interface OrderItem {
+  name: string;
+  variant: string;
+  store: string;
+  price: number;
+  quantity: number;
+}
 
 interface Order {
   id: string;
   date: string;
   total: number;
-  status: "Semua" | "Diproses" | "Dikirim" | "Selesai" | "Dibatalkan";
+  status: "Diproses" | "Dikirim" | "Selesai" | "Dibatalkan";
   itemCount: number;
-  items: { name: string; variant: string; store: string }[];
+  items: OrderItem[];
 }
 
 export default function OrdersPage() {
-  const [activeTab, setActiveTab] = useState("Semua");
-  const [isMounted, setIsMounted] = useState(false);
+  const [activeTab, setActiveTab] = useState<string>("Semua");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [isMounted, setIsMounted] = useState<boolean>(false);
 
   const tabs = ["Semua", "Diproses", "Dikirim", "Selesai", "Dibatalkan"];
 
   const mockOrders: Order[] = [
     { 
       id: "INV-2026-8899X", 
-      date: "28 Agustus 2026, 14:30 WITA", 
+      date: "28 Agustus 2026", 
       total: 173000, 
       status: "Dikirim", 
       itemCount: 2, 
       items: [
-        { name: "Kopi Hitam Tubruk Kiloan Robusta Asli", variant: "1 Kg - Giling Kasar", store: "Kopi Daeng Makassar" },
-        { name: "Oli Mesin & Gardan Vario 160 Original AHM", variant: "Set Lengkap", store: "Makassar Motor Parts" }
+        { name: "Kopi Hitam Tubruk Kiloan Robusta Asli", variant: "1 Kg - Giling Kasar", store: "Kopi Daeng Makassar", price: 85000, quantity: 1 },
+        { name: "Oli Mesin & Gardan Vario 160 Original AHM", variant: "Set Lengkap", store: "Kopi Daeng Makassar", price: 88000, quantity: 1 }
       ]
     },
     { 
       id: "INV-2026-7788Y", 
-      date: "20 Agustus 2026, 09:15 WITA", 
+      date: "20 Agustus 2026", 
       total: 315000, 
       status: "Selesai", 
       itemCount: 2, 
       items: [
-        { name: "Cooling Pad Laptop Dual Fan 14 inch", variant: "Hitam", store: "TechZone Official" },
-        { name: "Tempered Glass Anti Spy POCO X6 5G", variant: "Clear", store: "TechZone Official" }
+        { name: "Cooling Pad Laptop Dual Fan 14 inch", variant: "Hitam", store: "TechZone Official", price: 215000, quantity: 1 },
+        { name: "Tempered Glass Anti Spy POCO X6 5G", variant: "Clear", store: "TechZone Official", price: 100000, quantity: 1 }
       ]
     },
     { 
       id: "INV-2026-6677Z", 
-      date: "18 Agustus 2026, 16:45 WITA", 
+      date: "18 Agustus 2026", 
       total: 450000, 
       status: "Selesai", 
       itemCount: 1, 
       items: [
-        { name: "Sepatu Basket Pro Series - Size 43", variant: "Red/Black", store: "Sportify Indonesia" }
+        { name: "Sepatu Basket Pro Series - Size 43", variant: "Red/Black", store: "Sportify Indonesia", price: 450000, quantity: 1 }
       ]
     },
     { 
       id: "INV-2026-5566A", 
-      date: "29 Agustus 2026, 07:10 WITA", 
+      date: "29 Agustus 2026", 
       total: 125000, 
       status: "Diproses", 
       itemCount: 1, 
       items: [
-        { name: "Tas Ransel Kuliah Pria Waterproof", variant: "Navy Blue", store: "BagStation" }
+        { name: "Tas Ransel Kuliah Pria Waterproof", variant: "Navy Blue", store: "BagStation", price: 125000, quantity: 1 }
       ]
     },
   ];
 
-  useEffect(() => { setIsMounted(true); }, []);
+  useEffect(() => { 
+    setIsMounted(true); 
+  }, []);
+
   if (!isMounted) return null;
 
-  const filteredOrders = activeTab === "Semua" ? mockOrders : mockOrders.filter(o => o.status === activeTab);
+  // Logika Filter Produk Berdasarkan Tab & Input Pencarian
+  const filteredOrders = mockOrders.filter((order) => {
+    const matchesTab = activeTab === "Semua" || order.status === activeTab;
+    const query = searchQuery.toLowerCase().trim();
+    const matchesSearch = !query || 
+      order.id.toLowerCase().includes(query) ||
+      order.items.some(item => item.name.toLowerCase().includes(query) || item.store.toLowerCase().includes(query));
+
+    return matchesTab && matchesSearch;
+  });
+
+  const formatRp = (amount: number) => {
+    return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", minimumFractionDigits: 0 }).format(amount);
+  };
 
   const getStatusStyle = (status: Order["status"]) => {
     switch (status) {
-      case "Selesai": return { bg: "bg-green-50", text: "text-green-600", border: "border-green-200", icon: <CheckCircle2 size={16} /> };
-      case "Dikirim": return { bg: "bg-blue-50", text: "text-blue-600", border: "border-blue-200", icon: <Truck size={16} /> };
-      case "Dibatalkan": return { bg: "bg-rose-50", text: "text-rose-600", border: "border-rose-200", icon: <PackageX size={16} /> };
-      default: return { bg: "bg-orange-50", text: "text-vibrant-orange", border: "border-orange-200", icon: <Clock size={16} /> };
+      case "Selesai": 
+        return { bg: "bg-emerald-50 text-emerald-600 border-emerald-200/80", icon: <CheckCircle2 size={13} className="shrink-0" /> };
+      case "Dikirim": 
+        return { bg: "bg-blue-50 text-blue-600 border-blue-200/80", icon: <Truck size={13} className="shrink-0" /> };
+      case "Dibatalkan": 
+        return { bg: "bg-rose-50 text-rose-600 border-rose-200/80", icon: <PackageX size={13} className="shrink-0" /> };
+      default: 
+        return { bg: "bg-amber-50 text-amber-600 border-amber-200/80", icon: <Clock size={13} className="shrink-0" /> };
     }
   };
 
   return (
-    <div className="w-full 2xl:max-w-[1920px] mx-auto px-4 md:px-8 lg:px-12 xl:px-16 2xl:px-20 space-y-6 lg:space-y-10 animate-in fade-in duration-300 pb-12">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div className="w-full max-w-7xl mx-auto space-y-6 sm:space-y-8 animate-in fade-in duration-300 pb-16">
+      
+      {/* HEADER PAGE */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
         <div>
-          <h1 className="text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-black text-navy tracking-tight">Riwayat Pesanan</h1>
-          <p className="text-slate-500 font-medium text-base mt-2 lg:mt-3 xl:text-lg 2xl:text-xl">Kelola transaksi dan lacak status pengiriman barang Anda dengan mudah.</p>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-navy tracking-tight">
+            Riwayat Pesanan
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1 sm:mt-2">
+            Lacak status pengiriman dan riwayat transaksi belanja Anda.
+          </p>
         </div>
-        <div className="flex items-center gap-3 w-full md:w-auto">
-          <div className="relative flex-1 md:w-[28rem] lg:w-[32rem] 2xl:w-[40rem]">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+
+        {/* SEARCH BAR & FILTER (Responsive Mobile Fix) */}
+        <div className="flex items-center gap-2.5 w-full md:w-auto">
+          <div className="relative flex-1 md:w-80 lg:w-96">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={16} />
             <input 
               type="text" 
-              placeholder="Cari invoice, produk, atau toko..." 
-              className="w-full pl-12 pr-4 py-3 2xl:py-4 bg-white border border-slate-200 rounded-xl text-sm xl:text-base 2xl:text-lg focus:outline-none focus:border-navy focus:ring-1 focus:ring-navy transition-all shadow-sm"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Cari No. Invoice, Toko, atau Produk..." 
+              className="w-full pl-10 pr-9 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs sm:text-sm font-medium text-navy placeholder:text-slate-400 focus:outline-none focus:border-vibrant-orange focus:ring-4 focus:ring-vibrant-orange/10 transition-all shadow-sm"
             />
+            {searchQuery && (
+              <button 
+                onClick={() => setSearchQuery("")}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+              >
+                <X size={14} />
+              </button>
+            )}
           </div>
-          <button className="p-3 2xl:p-4 bg-white border border-slate-200 rounded-xl text-slate-500 hover:bg-slate-50 transition-colors shadow-sm">
-            <Filter size={20} className="2xl:w-6 2xl:h-6" />
+          <button className="p-2.5 bg-white border border-slate-200 rounded-2xl text-slate-500 hover:text-vibrant-orange hover:border-orange-200 transition-all shadow-sm shrink-0">
+            <Filter size={18} />
           </button>
         </div>
       </div>
 
-      <div className="flex overflow-x-auto pb-2 hide-scrollbar gap-2 lg:gap-4 2xl:gap-6 border-b border-slate-200">
-        {tabs.map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`px-6 xl:px-8 2xl:px-10 py-3 2xl:py-4 text-sm xl:text-base 2xl:text-lg font-bold whitespace-nowrap border-b-2 transition-all ${
-              activeTab === tab ? "border-navy text-navy" : "border-transparent text-slate-400 hover:text-slate-600 hover:border-slate-300"
-            }`}
-          >
-            {tab}
-          </button>
-        ))}
+      {/* HORIZONTAL SCROLLABLE TABS */}
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-slate-200/80 pb-1">
+        {tabs.map((tab) => {
+          const isActive = activeTab === tab;
+          const count = tab === "Semua" 
+            ? mockOrders.length 
+            : mockOrders.filter(o => o.status === tab).length;
+
+          return (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`relative px-4 py-2.5 text-xs sm:text-sm font-bold whitespace-nowrap transition-all rounded-xl flex items-center gap-2 ${
+                isActive 
+                  ? "bg-navy text-white shadow-md shadow-navy/20" 
+                  : "text-slate-500 hover:text-navy hover:bg-slate-100/70"
+              }`}
+            >
+              <span>{tab}</span>
+              <span className={`px-1.5 py-0.5 text-[10px] rounded-full font-black ${
+                isActive ? "bg-white/20 text-white" : "bg-slate-200 text-slate-600"
+              }`}>
+                {count}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
+      {/* EMPTY STATE */}
       {filteredOrders.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-3xl p-16 xl:p-24 2xl:p-32 flex flex-col items-center justify-center text-center shadow-sm">
-          <div className="w-24 h-24 xl:w-32 xl:h-32 2xl:w-40 2xl:h-40 bg-slate-50 rounded-full flex items-center justify-center mb-6 text-slate-300">
-            <PackageX size={48} strokeWidth={1.5} className="xl:w-16 xl:h-16 2xl:w-20 2xl:h-20" />
+        <div className="bg-white border border-slate-200/80 rounded-3xl p-8 sm:p-16 flex flex-col items-center justify-center text-center shadow-sm">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 bg-slate-50 rounded-2xl flex items-center justify-center mb-4 text-slate-300 border border-slate-100">
+            <PackageX size={36} strokeWidth={1.5} />
           </div>
-          <h3 className="text-2xl xl:text-3xl 2xl:text-4xl font-bold text-navy mb-2">Pesanan tidak ditemukan</h3>
-          <p className="text-slate-500 xl:text-lg 2xl:text-xl mb-8 max-w-md xl:max-w-lg 2xl:max-w-2xl">Tidak ada transaksi dengan status {activeTab} untuk saat ini.</p>
+          <h3 className="text-lg sm:text-xl font-bold text-navy mb-1">Pesanan Tidak Ditemukan</h3>
+          <p className="text-xs sm:text-sm text-slate-400 font-medium max-w-xs sm:max-w-md mb-6">
+            {searchQuery 
+              ? `Tidak ada transaksi yang cocok dengan kata kunci "${searchQuery}".`
+              : `Belum ada riwayat pesanan dengan status "${activeTab}".`}
+          </p>
+          {searchQuery && (
+            <button 
+              onClick={() => setSearchQuery("")}
+              className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-navy font-bold text-xs rounded-xl transition-all flex items-center gap-2"
+            >
+              <RotateCcw size={14} /> Reset Pencarian
+            </button>
+          )}
         </div>
       ) : (
-        <div className="space-y-4 lg:space-y-6 2xl:space-y-8">
+        /* DAFTAR KARTU PESANAN */
+        <div className="space-y-4">
           {filteredOrders.map((order) => {
             const statusStyle = getStatusStyle(order.status);
+            const firstItem = order.items[0];
+
             return (
-              <Link key={order.id} href={`/dashboard/orders/${order.id}`} className="block bg-white border border-slate-200 rounded-2xl xl:rounded-3xl 2xl:rounded-[2rem] p-5 lg:p-6 xl:p-8 2xl:p-10 hover:shadow-xl hover:border-orange-200 transition-all duration-300 group">
-                <div className="flex flex-col lg:flex-row lg:items-center gap-6 xl:gap-8 2xl:gap-12">
-                  
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-3 mb-3 xl:mb-4 2xl:mb-5">
-                      <Store size={16} className="text-slate-400 xl:w-5 xl:h-5 2xl:w-6 2xl:h-6" />
-                      <span className="text-sm xl:text-base 2xl:text-lg font-bold text-slate-700">{order.items[0].store}</span>
-                      <span className="text-slate-300">•</span>
-                      <span className="text-sm xl:text-base 2xl:text-lg text-slate-500 flex items-center gap-1.5">
-                        <CalendarClock size={14} className="xl:w-4 xl:h-4 2xl:w-5 2xl:h-5" /> {order.date.split(',')[0]}
-                      </span>
+              <div 
+                key={order.id} 
+                className="bg-white border border-slate-200/80 rounded-2xl sm:rounded-3xl p-4 sm:p-6 hover:shadow-lg hover:border-orange-200 transition-all duration-300 relative group flex flex-col gap-4"
+              >
+                {/* 1. Header Kartu: Toko + Status + Tanggal */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="p-1.5 bg-slate-100 rounded-lg text-slate-600 shrink-0">
+                      <Store size={14} />
                     </div>
-                    
-                    <div className="flex items-start gap-4 xl:gap-6 2xl:gap-8">
-                      <div className="w-16 h-16 xl:w-20 xl:h-20 2xl:w-24 2xl:h-24 rounded-xl xl:rounded-2xl 2xl:rounded-3xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 shrink-0 group-hover:bg-orange-50 group-hover:text-vibrant-orange transition-colors">
-                        <Package size={28} className="xl:w-8 xl:h-8 2xl:w-10 2xl:h-10" />
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-navy text-base lg:text-lg xl:text-xl 2xl:text-2xl truncate group-hover:text-vibrant-orange transition-colors">{order.items[0].name}</h4>
-                        <p className="text-slate-500 text-sm xl:text-base 2xl:text-lg mt-1 2xl:mt-2">{order.items[0].variant}</p>
-                        {order.itemCount > 1 && (
-                          <p className="text-slate-400 text-xs xl:text-sm 2xl:text-base font-semibold mt-2 2xl:mt-3 bg-slate-50 inline-block px-2 xl:px-3 2xl:px-4 py-1 2xl:py-1.5 rounded-md">
-                            + {order.itemCount - 1} produk lainnya
-                          </p>
-                        )}
-                      </div>
-                    </div>
+                    <span className="text-xs sm:text-sm font-bold text-navy truncate">{firstItem.store}</span>
+                    <span className="text-slate-300 hidden sm:inline">•</span>
+                    <span className="text-[11px] sm:text-xs font-semibold text-slate-400 hidden sm:flex items-center gap-1">
+                      <CalendarClock size={12} /> {order.date}
+                    </span>
                   </div>
 
-                  <div className="flex flex-row lg:flex-col justify-between items-center lg:items-end gap-4 border-t lg:border-t-0 border-slate-100 pt-4 lg:pt-0 lg:pl-8 xl:pl-12 2xl:pl-16 lg:border-l lg:w-80 xl:w-[28rem] 2xl:w-[32rem] shrink-0">
-                    <div className="text-left lg:text-right w-full">
-                      <p className="text-slate-400 text-xs xl:text-sm 2xl:text-base font-bold uppercase tracking-wider mb-1 xl:mb-2 2xl:mb-3">Total Belanja</p>
-                      <p className="font-black text-navy text-lg lg:text-xl xl:text-2xl 2xl:text-3xl">Rp {order.total.toLocaleString("id-ID")}</p>
-                    </div>
+                  <div className={`px-2.5 py-1 rounded-full text-[11px] font-bold border flex items-center gap-1.5 shrink-0 ${statusStyle.bg}`}>
+                    {statusStyle.icon}
+                    <span>{order.status}</span>
+                  </div>
+                </div>
+
+                {/* 2. Isi Kartu: Produk Utama */}
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 shrink-0 group-hover:bg-orange-50/50 group-hover:text-vibrant-orange transition-colors">
+                    <Package size={28} />
+                  </div>
+
+                  <div className="flex-1 min-w-0">
+                    <Link 
+                      href={`/buyer/orders/${order.id}`}
+                      className="font-bold text-navy text-sm sm:text-base line-clamp-1 group-hover:text-vibrant-orange transition-colors flex items-center gap-1"
+                    >
+                      {firstItem.name}
+                    </Link>
                     
-                    <div className="flex flex-col sm:flex-row lg:flex-row items-center gap-3 w-full justify-end xl:mt-2 2xl:mt-4">
-                      <div className={`flex items-center justify-center gap-1.5 px-3 py-1.5 xl:px-4 xl:py-2 2xl:px-5 2xl:py-2.5 rounded-lg xl:rounded-xl 2xl:rounded-2xl border text-xs sm:text-sm xl:text-base 2xl:text-lg font-bold w-full sm:w-auto ${statusStyle.bg} ${statusStyle.text} ${statusStyle.border}`}>
-                        {statusStyle.icon}
-                        <span>{order.status}</span>
-                      </div>
-                      <button className="hidden sm:flex items-center justify-center bg-navy text-white px-4 py-1.5 xl:px-5 xl:py-2 2xl:px-6 2xl:py-2.5 rounded-lg xl:rounded-xl 2xl:rounded-2xl text-sm xl:text-base 2xl:text-lg font-bold hover:bg-navy/90 transition-colors whitespace-nowrap">
-                        Beli Lagi
-                      </button>
+                    <p className="text-xs text-slate-400 font-medium mt-0.5">{firstItem.variant}</p>
+                    
+                    <div className="flex items-center justify-between mt-2">
+                      <span className="text-xs text-slate-500 font-semibold">{firstItem.quantity} x {formatRp(firstItem.price)}</span>
+                      {order.itemCount > 1 && (
+                        <span className="text-[11px] font-bold text-vibrant-orange bg-orange-50 px-2 py-0.5 rounded-md">
+                          +{order.itemCount - 1} produk lainnya
+                        </span>
+                      )}
                     </div>
                   </div>
-                  
                 </div>
-              </Link>
+
+                {/* 3. Footer Kartu: Total Belanja & Tombol Aksi */}
+                <div className="flex items-center justify-between pt-3 border-t border-slate-100 gap-3">
+                  <div>
+                    <p className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider">Total Belanja</p>
+                    <p className="font-black text-navy text-sm sm:text-base">{formatRp(order.total)}</p>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <Link 
+                      href={`/buyer/orders/${order.id}`}
+                      className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-navy font-bold text-xs rounded-xl transition-all flex items-center gap-1"
+                    >
+                      <span>Detail</span>
+                      <ChevronRight size={14} />
+                    </Link>
+
+                    {order.status === "Selesai" && (
+                      <button className="px-3.5 py-2 bg-vibrant-orange hover:bg-orange-600 text-white font-bold text-xs rounded-xl transition-all shadow-sm shadow-orange-500/20 flex items-center gap-1">
+                        <RotateCcw size={12} />
+                        <span className="hidden sm:inline">Beli Lagi</span>
+                      </button>
+                    )}
+
+                    {order.status === "Dikirim" && (
+                      <button className="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition-all shadow-sm shadow-blue-500/20 flex items-center gap-1">
+                        <Truck size={12} />
+                        <span>Lacak</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+              </div>
             );
           })}
         </div>
       )}
+
     </div>
   );
 }
